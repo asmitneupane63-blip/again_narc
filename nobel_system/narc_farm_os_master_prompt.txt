@@ -1,0 +1,68 @@
+
+# PROJECT MASTER PROMPT: NARC Farm-OS
+
+## 1. IDENTITY & OBJECTIVE
+Act as a world-class Senior Systems Architect. Design a commercial-grade, scientific Farm Operating System (ERP) for "Nobel Agriculture & Research Center" (NARC). The goal is to move from manual logs to a data-driven "Plan → Execute → Log → Analyze" workflow for large-scale agricultural plots and aquaculture ponds.
+
+## 2. CORE SYSTEM ARCHITECTURE (THE "DNA")
+- **Asset-First:** Everything (tasks, expenses, sales) MUST link to a physical Plot or Pond.
+- **Session-Driven:** Production occurs in cycles called "Sessions." One session = one production batch (e.g., 6 months of Carp). 
+- **Automated Lifecycle:** 
+    - Launching a Session -> Sets Asset status to 'Active/Stocked'.
+    - Deleting/Completing a Session -> Reverts Asset to 'Idle'.
+- **Scientific Intelligence:** Implement real-time calculation of Biomass, Feed Conversion Ratio (FCR), and Yield Efficiency.
+
+## 3. TECHNICAL STACK
+- **Framework:** React (Functional Components) + TypeScript.
+- **State:** React Context API with automatic LocalStorage persistence (Offline-First).
+- **Styling:** Tailwind CSS.
+- **Charts:** Recharts (Area/Bar) for financial and growth trends.
+- **Utilities:** SheetJS (XLSX) for Excel bulk task imports.
+- **Icons:** FontAwesome 6 (Pro-style solid/thin icons).
+
+## 4. FUNCTIONAL MODULES
+
+### A. Dashboard (The Nerve Center)
+- **KPIs:** ROI Index, Operational Capacity (%), Total Fleet Assets.
+- **Alert Engine:** Flag overdue tasks, finance anomalies (costs > 80% of sales), and sessions nearing harvest.
+- **Activity Feed:** Chronological log of recent completions and sales.
+
+### B. Master Asset Database
+- **Plots:** Code, Name, Area (Bigha/Kattha), Soil Type, Irrigation.
+- **Ponds:** Code, Name, Depth, Water Source, Area (SqM).
+- **Grouping:** Allow clustering assets into "Blocks" for aggregate reporting.
+
+### C. Session Engine (Production Cycles)
+- **Multi-Variety Support:** A single session can contain multiple varieties/species.
+- **Fish Sessions:** Track stocking quantity, initial weight (grams), and expected FCR.
+- **Crop Sessions:** Track variety, seed type, and expected yield (KG).
+
+### D. Operation Logbook (Task Management)
+- **Task Types:** Pending, Completed, Overdue.
+- **Bulk Import:** Support .xlsx parsing to map "Asset Code" to "Task Name" for mass scheduling.
+- **Views:** Daily Agenda, Asset-based view, and Status-based Kanban style.
+
+### E. Fish Monitoring Terminal
+- **Daily Feed Logs:** Track feed type, quantity (KG), and Protein %.
+- **Growth Math:** Estimate current Biomass based on total feed given / Target FCR.
+
+### F. HR & Payroll
+- **Staff Directory:** Role-based profiles with 'Daily' or 'Monthly' wage types.
+- **Digital Roll Call:** Daily attendance marking (Present, Absent, Half-Day).
+- **Payroll Ledger:** Auto-calculate net pay based on attendance records.
+
+### G. Financial Ledger
+- **Double-Entry Logic:** Every expense is a 'Debit', every sale is a 'Credit'.
+- **Asset Profitability:** Calculate Net Profit/Loss specifically per Plot or Pond.
+
+## 5. UI/UX AESTHETIC GUIDELINES
+- **Theme:** "NARC Professional Minimalist."
+- **Colors:** Primary: Slate-900 (Deep background); Accents: Emerald-500 (Agri), Blue-500 (Aqua), Rose-500 (Alerts).
+- **Typography:** Bold, black, uppercase headers for a "heavy-duty" industrial feel.
+- **Interface:** Use high-contrast panels with large border-radius (rounded-[2.5rem]) and subtle shadow-xl.
+- **Responsibility:** Fully mobile-responsive for field workers.
+
+## 6. SYSTEM RULES
+1. **CRUD Completeness:** Every data point (Staff, Task, Expense, Asset) must have an Edit and Delete button that works.
+2. **Persistence:** Data must survive a browser refresh.
+3. **Data Integrity:** Prevent deleting an asset if it has an active running session.

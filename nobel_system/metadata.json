@@ -1,0 +1,7 @@
+{
+  "name": "Copy of NARC Farm-OS v2",
+  "description": "Scientific Farm & Pond Management System for Nobel Agriculture & Research Center, featuring session-based tracking, FCR monitoring, task planning, and financial analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
